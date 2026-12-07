@@ -469,24 +469,24 @@ export class ReportService {
                     })
                 });
             }
-
-            if(bookingsByTrip.has(null)) {
-                const unassignedBookings = bookingsByTrip.get(null) || [];
-                if (unassignedBookings.length > 0) {
-                    truckReports.push({
-                        truck: null,
-                        trips: [{
-                            trip: null,
-                            bookings: unassignedBookings.sort((a, b) => {
-                                const pickupAtA = a.pickupAt || new Date(0);
-                                const pickupAtB = b.pickupAt || new Date(0);
-                                return pickupAtA.getTime() - pickupAtB.getTime();
-                            })
-                        }]
-                    });
-                }
-            }
         });
+
+        if (bookingsByTrip.has(null)) {
+            const unassignedBookings = bookingsByTrip.get(null) || [];
+            if (unassignedBookings.length > 0) {
+                truckReports.push({
+                    truck: null,
+                    trips: [{
+                        trip: null,
+                        bookings: unassignedBookings.sort((a, b) => {
+                            const pickupAtA = a.pickupAt || new Date(0);
+                            const pickupAtB = b.pickupAt || new Date(0);
+                            return pickupAtA.getTime() - pickupAtB.getTime();
+                        })
+                    }]
+                });
+            }
+        }
 
         // Sort trucks by truckNumber
         truckReports.sort((a, b) => {
